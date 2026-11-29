@@ -31,7 +31,7 @@
     <section id="quizScreen" class="screen" aria-labelledby="questionText">
       <div class="panel quiz-panel">
         <div class="quiz-meta">
-          <span id="questionCount">Question 1 of 12</span>
+          <span id="questionCount">Question 1 of 16</span>
           <button id="restartBtn" class="text-btn">Start over</button>
         </div>
         <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -54,11 +54,11 @@
         <div class="reveal-copy">
           <p class="eyebrow">YOUR PARTNER HAS ARRIVED</p>
           <h2 id="resultHeading">Meet <span id="pokemonName"></span></h2>
-          <p id="resultSummary"></p><div class="bond-panel"><h3>Why it chose you</h3><p id="bondText"></p><h3>Special talent</h3><p id="talentText"></p></div>
+          <div id="exReveal" hidden>Extraordinary discovery! You found a Pokémon ex partner!</div><p id="resultSummary"></p><div class="bond-panel"><h3>Why it chose you</h3><p id="bondText"></p><h3>Special talent</h3><p id="talentText"></p></div>
           <div class="result-actions">
             <button id="printBtn" class="primary-btn">Print Card</button>
             <button id="copyDescriptionBtn" class="secondary-btn">Copy Card Creation Prompt</button>
-            <button id="againBtn" class="secondary-btn">Try Another</button>
+            <button id="againBtn" class="secondary-btn">Next Trainer</button>
           </div>
           <section class="appearance-panel" aria-labelledby="appearanceHeading">
             <p class="eyebrow">FOR CHATGPT ARTWORK</p>
@@ -103,7 +103,7 @@
                 <span>Resistance <b id="resistanceText"></b></span>
                 <span>Retreat <b id="retreatText"></b></span>
               </div>
-              <p id="dexText" class="dex-text"></p>
+              <p id="prizeRule" class="dex-text"></p><p id="dexText" class="dex-text"></p>
               <div class="card-bottomline">
                 <span id="trainerText"></span>
                 <span id="cardNumber"></span>

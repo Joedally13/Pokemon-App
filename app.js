@@ -7,7 +7,7 @@ const QUESTIONS = [
     answers: [
       { icon: "🌲", text: "A hidden forest", tags: { type:"Grass", habitat:"forest", mood:"gentle", body:"quadruped", theme:"lantern" } },
       { icon: "🌊", text: "A bright coral reef", tags: { type:"Water", habitat:"ocean", mood:"curious", body:"streamlined", theme:"shell" } },
-      { icon: "⛰️", text: "A windy mountain", tags: { type:"Rock", habitat:"mountain", mood:"brave", body:"sturdy", theme:"crystal" } },
+      { icon: "⛰️", text: "A windy mountain", tags: { type:"Fighting", habitat:"mountain", mood:"brave", body:"sturdy", theme:"crystal" } },
       { icon: "🌋", text: "An active volcano", tags: { type:"Fire", habitat:"volcano", mood:"bold", body:"biped", theme:"forge" } }
     ]
   },
@@ -17,7 +17,7 @@ const QUESTIONS = [
     answers: [
       { icon:"🛡️", text:"Protect everyone", tags:{ mood:"protective", battle:"defense", feature:"shield" } },
       { icon:"🧠", text:"Make a clever plan", tags:{ type:"Psychic", mood:"thoughtful", battle:"control", feature:"runes" } },
-      { icon:"⚡", text:"Act quickly", tags:{ type:"Electric", mood:"energetic", battle:"speed", feature:"coil" } },
+      { icon:"⚡", text:"Act quickly", tags:{ type:"Lightning", mood:"energetic", battle:"speed", feature:"coil" } },
       { icon:"🤝", text:"Encourage the group", tags:{ type:"Fairy", mood:"friendly", battle:"support", feature:"ribbon" } }
     ]
   },
@@ -36,9 +36,9 @@ const QUESTIONS = [
     text: "You discover a strange object. Which one do you keep?",
     answers: [
       { icon:"🧭", text:"A compass that spins on its own", tags:{ theme:"compass", type:"Psychic", feature:"needle" } },
-      { icon:"🔔", text:"A tiny silver bell", tags:{ theme:"bell", type:"Steel", feature:"chime" } },
+      { icon:"🔔", text:"A tiny silver bell", tags:{ theme:"bell", type:"Metal", feature:"chime" } },
       { icon:"🖌️", text:"A paintbrush glowing with color", tags:{ theme:"paint", type:"Fairy", feature:"brush" } },
-      { icon:"🔧", text:"A tool that repairs anything", tags:{ theme:"tool", type:"Steel", feature:"gear" } }
+      { icon:"🔧", text:"A tool that repairs anything", tags:{ theme:"tool", type:"Metal", feature:"gear" } }
     ]
   },
   {
@@ -47,8 +47,8 @@ const QUESTIONS = [
     answers: [
       { icon:"🌧️", text:"Rain on a window", tags:{ type:"Water", texture:"mist", feature:"droplets" } },
       { icon:"🔥", text:"A crackling campfire", tags:{ type:"Fire", texture:"ember", feature:"flame" } },
-      { icon:"⚙️", text:"A machine starting", tags:{ type:"Steel", texture:"metal", feature:"piston" } },
-      { icon:"🍃", text:"Wind through leaves", tags:{ type:"Flying", texture:"leaf", feature:"sail" } }
+      { icon:"⚙️", text:"A machine starting", tags:{ type:"Metal", texture:"metal", feature:"piston" } },
+      { icon:"🍃", text:"Wind through leaves", tags:{ type:"Grass", texture:"leaf", feature:"sail" } }
     ]
   },
   {
@@ -65,10 +65,10 @@ const QUESTIONS = [
     category: "Style",
     text: "What would you make a magic badge from?",
     answers: [
-      { icon:"💎", text:"Clear crystal", tags:{ texture:"crystal", type:"Rock", feature:"prism" } },
+      { icon:"💎", text:"Clear crystal", tags:{ texture:"crystal", type:"Fighting", feature:"prism" } },
       { icon:"🌿", text:"Living vines", tags:{ texture:"vine", type:"Grass", feature:"sprout" } },
-      { icon:"☁️", text:"Soft cloud", tags:{ texture:"cloud", type:"Flying", feature:"puff" } },
-      { icon:"🧲", text:"Magnetic metal", tags:{ texture:"metal", type:"Electric", feature:"magnet" } }
+      { icon:"☁️", text:"Soft cloud", tags:{ texture:"cloud", type:"Grass", feature:"puff" } },
+      { icon:"🧲", text:"Magnetic metal", tags:{ texture:"metal", type:"Lightning", feature:"magnet" } }
     ]
   },
   {
@@ -86,9 +86,9 @@ const QUESTIONS = [
     text: "Which weather would make a great training day?",
     answers: [
       { icon:"☀️", text:"Bright sunshine", tags:{ type:"Fire", palette:"sun", feature:"halo" } },
-      { icon:"⛈️", text:"A thunderstorm", tags:{ type:"Electric", palette:"storm", feature:"bolt" } },
-      { icon:"❄️", text:"Fresh snow", tags:{ type:"Ice", palette:"frost", feature:"icicle" } },
-      { icon:"🌙", text:"A clear moonlit night", tags:{ type:"Dark", palette:"night", feature:"crescent" } }
+      { icon:"⛈️", text:"A thunderstorm", tags:{ type:"Lightning", palette:"storm", feature:"bolt" } },
+      { icon:"❄️", text:"Fresh snow", tags:{ type:"Water", palette:"frost", feature:"icicle" } },
+      { icon:"🌙", text:"A clear moonlit night", tags:{ type:"Darkness", palette:"night", feature:"crescent" } }
     ]
   },
   {
@@ -98,7 +98,7 @@ const QUESTIONS = [
       { icon:"⭐", text:"A trail of stars", tags:{ theme:"stars", type:"Psychic", feature:"orbit" } },
       { icon:"👣", text:"Tiny footprints", tags:{ body:"quadruped", mood:"curious", feature:"paws" } },
       { icon:"🌸", text:"Floating petals", tags:{ type:"Grass", theme:"flower", feature:"petals" } },
-      { icon:"🔩", text:"A line of metal bolts", tags:{ type:"Steel", theme:"machine", feature:"bolts" } }
+      { icon:"🔩", text:"A line of metal bolts", tags:{ type:"Metal", theme:"machine", feature:"bolts" } }
     ]
   },
   {
@@ -123,28 +123,10 @@ const QUESTIONS = [
   }
 ];
 
+QUESTIONS.push(...[{"category": "Adventure", "text": "If you discovered a secret doorway, where would you hope it leads?", "answers": [{"text": "A forest filled with enormous trees", "tags": {"environment": "woodland"}}, {"text": "A mysterious underwater kingdom", "tags": {"environment": "aquatic"}}, {"text": "A futuristic city full of inventions", "tags": {"environment": "urban"}}, {"text": "A world high above the clouds", "tags": {"environment": "atmospheric"}}]}, {"category": "Atmosphere", "text": "When would you most enjoy going on an adventure?", "answers": [{"text": "Early in the morning", "tags": {"atmosphere": "dawn"}}, {"text": "On a bright sunny afternoon", "tags": {"atmosphere": "day"}}, {"text": "During a wild thunderstorm", "tags": {"atmosphere": "storm"}}, {"text": "At night under the stars", "tags": {"atmosphere": "night"}}]}, {"category": "Discovery", "text": "Which extraordinary discovery would excite you most?", "answers": [{"text": "A machine that comes to life", "tags": {"origin": "machine"}}, {"text": "A plant with magical powers", "tags": {"origin": "plant"}}, {"text": "A creature nobody has ever seen", "tags": {"origin": "animal"}}, {"text": "A mysterious object with hidden energy", "tags": {"origin": "object"}}]}, {"category": "Partner", "text": "What would you want your adventure partner to be especially good at?", "answers": [{"text": "Protecting others from danger", "tags": {"mood": "protective"}}, {"text": "Exploring new places", "tags": {"mood": "curious"}}, {"text": "Solving problems in clever ways", "tags": {"mood": "clever"}}, {"text": "Surprising everyone with unexpected powers", "tags": {"mood": "playful"}}]}]);
 const TYPE_DATA = {
-  Fire:{color:"#e64a35", icon:"🔥", weak:"Water", resist:"Grass"},
-  Water:{color:"#2f80ed", icon:"💧", weak:"Electric", resist:"Fire"},
-  Grass:{color:"#43a047", icon:"🍃", weak:"Fire", resist:"Water"},
-  Electric:{color:"#f2c94c", icon:"⚡", weak:"Ground", resist:"Steel"},
-  Psychic:{color:"#a855d8", icon:"✦", weak:"Dark", resist:"Fighting"},
-  Rock:{color:"#9b7b46", icon:"◆", weak:"Water", resist:"Fire"},
-  Steel:{color:"#708090", icon:"⚙", weak:"Fire", resist:"Psychic"},
-  Fairy:{color:"#ec73b7", icon:"★", weak:"Steel", resist:"Dark"},
-  Flying:{color:"#6fb7e9", icon:"🪽", weak:"Electric", resist:"Grass"},
-  Ice:{color:"#83d9ef", icon:"❄", weak:"Fire", resist:"Water"},
-  Dark:{color:"#4d4562", icon:"☾", weak:"Fairy", resist:"Psychic"}
-};
-
-const NAME_PARTS = {
-  Fire:["Flare","Ember","Cinder","Pyro","Scorch"], Water:["Aqua","Rill","Mar","Tide","Bub"],
-  Grass:["Moss","Vine","Sprig","Fern","Bloom"], Electric:["Volt","Spark","Zapp","Amp","Jolt"],
-  Psychic:["Aura","Psi","Mira","Nova","Rune"], Rock:["Flint","Crag","Quartz","Stone","Geo"],
-  Steel:["Gear","Chrome","Rivet","Forge","Tin"], Fairy:["Glim","Pix","Lumi","Fae","Charm"],
-  Flying:["Gale","Aero","Breez","Skye","Wing"], Ice:["Frost","Glace","Snow","Chill","Rime"],
-  Dark:["Nox","Shade","Dusk","Umbra","Night"]
-};
+Fire:{color:'#e64a35',icon:'🔥',weak:'Water',resist:'Grass'}, Water:{color:'#2f80ed',icon:'💧',weak:'Lightning',resist:'Fire'}, Grass:{color:'#43a047',icon:'🍃',weak:'Fire',resist:'Water'}, Lightning:{color:'#f2c94c',icon:'⚡',weak:'Fighting',resist:'Metal'}, Psychic:{color:'#a855d8',icon:'✦',weak:'Darkness',resist:'Fighting'}, Fighting:{color:'#a87842',icon:'◆',weak:'Psychic',resist:'Lightning'}, Metal:{color:'#708090',icon:'⚙',weak:'Fire',resist:'Psychic'}, Fairy:{color:'#ec73b7',icon:'★',weak:'Metal',resist:'Darkness'}, Darkness:{color:'#4d4562',icon:'☾',weak:'Fairy',resist:'Psychic'} };
+const NAME_PARTS={Fire:['Flare','Ember','Cinder','Pyro','Scorch','Sol','Ash'],Water:['Aqua','Rill','Mar','Tide','Frost','Rime','Neri'],Grass:['Moss','Vine','Sprig','Fern','Bloom','Bram','Thorn'],Lightning:['Volt','Spark','Zapp','Amp','Jolt','Tesla','Arc'],Psychic:['Aura','Psi','Mira','Nova','Rune','Vesper','Luma'],Fighting:['Flint','Crag','Quartz','Stone','Geo','Terra','Boulder'],Metal:['Gear','Chrome','Rivet','Forge','Tin','Alloy','Ferr'],Fairy:['Glim','Pix','Lumi','Fae','Charm','Opal','Wisp'],Darkness:['Nox','Shade','Dusk','Umbra','Night','Nyx','Ebon']};
 const BODY_ENDINGS = {
   quadruped:["pup","lynx","trot","cub","vix"], winged:["wing","owl","finch","kite","plume"],
   round:["orb","umble","pod","puff","roll"], serpentine:["coil","wyrm","slink","eel","vine"],
@@ -292,8 +274,8 @@ function chooseArchitecture(bodyInfluence, themeKey, type, seed) {
     paint:["amorphous","smallBiped"]
   };
   const typeBoosts = {
-    Water:["aquaticRay","serpentine","crustacean"], Flying:["avian","floating"], Rock:["rockCluster","heavyQuadruped"],
-    Steel:["mechanical","insectoid"], Grass:["plantForm","longLegged"], Psychic:["floating","amorphous"], Ice:["rockCluster","avian"]
+    Water:["aquaticRay","serpentine","crustacean"], Grass:["avian","floating"], Fighting:["rockCluster","heavyQuadruped"],
+    Metal:["mechanical","insectoid"], Grass:["plantForm","longLegged"], Psychic:["floating","amorphous"], Water:["rockCluster","avian"]
   };
   pool.push(...(themeBoosts[themeKey] || []), ...(typeBoosts[type] || []));
   // A deliberate surprise slot prevents the same quiz body vote from always producing the same silhouette.
@@ -341,13 +323,18 @@ function makeAppearance(p) {
   };
 }
 
+function chooseEnergy(){
+ const keys=Object.keys(TYPE_DATA), votes=state.scores.type||{};
+ const weights=keys.map(k=>{const expected=QUESTIONS.reduce((n,q)=>n+q.answers.filter(a=>a.tags.type===k).length/4,0); return 0.18+Math.pow((votes[k]||0)/(expected||1),1.15);});
+ let r=Math.random()*weights.reduce((a,b)=>a+b,0); for(let i=0;i<keys.length;i++){r-=weights[i];if(r<=0)return keys[i];}return keys.at(-1);
+}
 function generatePokemon() {
-  const primaryType = chooseTop("type", randomFrom(Object.keys(TYPE_DATA)));
+  const primaryType = chooseEnergy();
   const bodyInfluence = chooseTop("body", "quadruped");
   const themeKey = chooseTop("theme", randomFrom(Object.keys(THEMES)));
   const mood = chooseTop("mood", "curious");
   const battle = chooseTop("battle", "power");
-  const texture = chooseTop("texture", primaryType === "Steel" ? "metal" : "soft");
+  const texture = chooseTop("texture", primaryType === "Metal" ? "metal" : "soft");
   const feature = chooseTop("feature", "crest");
   const theme = THEMES[themeKey] || THEMES.lantern;
   const seed = hashString(state.trainer + JSON.stringify(state.answers.map(a => a.text)));
@@ -360,7 +347,7 @@ function generatePokemon() {
 
   const hpBase = battle === "defense" ? 120 : battle === "speed" ? 90 : battle === "control" ? 100 : 110;
   const hp = hpBase + ((seed % 3) * 10);
-  const rarity = seed % 11 === 0 ? "★★★★ Ultra Rare" : seed % 4 === 0 ? "★★★ Rare" : "★★ Uncommon";
+  const rarity = "★★★ Rare";
   const category = `${theme.noun} Pokémon`;
   const sizes = {serpentine:"5'04\" • 48 lbs.", aquaticRay:"4'08\" • 34 lbs.", heavyQuadruped:"4'01\" • 176 lbs.", tallBiped:"5'09\" • 71 lbs.", rockCluster:"3'04\" • 214 lbs.", floating:"2'05\" • 9 lbs.", longLegged:"4'11\" • 42 lbs.", crustacean:"3'06\" • 83 lbs."};
   const size = sizes[architecture] || "3'02\" • 39 lbs.";
@@ -370,6 +357,14 @@ function generatePokemon() {
   const dex = `${name} is a ${mood} Pokémon with ${theme.feature}. It ${theme.verb}, and it forms especially strong bonds with Trainers who value ${mood === "playful" ? "laughter" : mood}.`;
   const pokemon = { name, primaryType, body:bodyInfluence, architecture, themeKey, mood, battle, texture, feature, hp, rarity, category, size, abilityName, abilityText, moves, dex, seed };
   pokemon.appearance = speciesDesign(pokemon);
+  const potential=state.answers.reduce((n,a,i)=>n+(QUESTIONS[i].answers.indexOf(a)===i%4?1:0),0);
+  pokemon.ex=Math.random() < (0.16+0.01*potential);
+  pokemon.finish=pokemon.ex?'Prismatic silver foil with celestial rainbow reflections':'Gold holographic foil with rainbow reflections';
+  if(pokemon.ex){pokemon.name+=' ex';pokemon.hp=Math.min(220,pokemon.hp+70);pokemon.rarity='Special ex';pokemon.moves[0].damage+=20;pokemon.moves[1].damage+=50;pokemon.moves[1].cost=3;}
+  pokemon.abilityText=variedAbility(pokemon);
+  pokemon.dex=storyText(pokemon);
+  pokemon.appearance.description=pokemon.appearance.description.replace(/^.*? is a /,pokemon.name+' is a ');
+
   return pokemon;
 }
 
@@ -396,12 +391,7 @@ function makeAbilityText(mood, theme) {
 }
 
 function makeMoves(type, battle, themeKey, seed) {
-  const typeMove = {
-    Fire:["Blazing Arc","Ember Burst"], Water:["Tidal Dash","Bubble Break"], Grass:["Vine Sweep","Leaf Pulse"],
-    Electric:["Voltage Rush","Static Snap"], Psychic:["Mind Ripple","Aura Bend"], Rock:["Quartz Crash","Stone Pulse"],
-    Steel:["Gear Grind","Chrome Strike"], Fairy:["Gleam Pop","Charm Spiral"], Flying:["Gale Slice","Sky Tumble"],
-    Ice:["Frost Flick","Glacier Slide"], Dark:["Night Pounce","Shadow Wink"]
-  };
+  const typeMove={Fire:['Blazing Arc','Ember Burst'],Water:['Tidal Dash','Bubble Break','Glacier Slide','Frost Flick'],Grass:['Vine Sweep','Leaf Pulse','Gale Slice'],Lightning:['Voltage Rush','Static Snap'],Psychic:['Mind Ripple','Aura Bend'],Fighting:['Quartz Crash','Stone Pulse'],Metal:['Gear Grind','Chrome Strike'],Fairy:['Gleam Pop','Charm Spiral'],Darkness:['Night Pounce','Shadow Wink']};
   const themeMove = { lantern:"Beacon Flash", compass:"True North", bell:"Resonant Chime", paint:"Color Splash", tool:"Rapid Repair", crystal:"Prism Burst", forge:"Forge Stomp", shell:"Echo Shell", telescope:"Far Sight", music:"Victory Chorus", stars:"Orbit Toss", flower:"Petal Guard", machine:"Overclock" };
   const first = randomFrom(typeMove[type]);
   const second = themeMove[themeKey] || "Partner Pulse";
@@ -416,6 +406,8 @@ function makeMoves(type, battle, themeKey, seed) {
 function renderResult(p) {
   const type = TYPE_DATA[p.primaryType];
   document.getElementById("pokemonName").textContent = p.name;
+  document.getElementById("exReveal").hidden=!p.ex;
+  document.getElementById("prizeRule").textContent=p.ex?'Pokémon ex rule: When this Pokémon is Knocked Out, your opponent takes 2 Prize cards.':'';
   document.getElementById("resultSummary").textContent = `${p.name} is your ${p.primaryType}-type partner! It is ${p.mood} and ${THEMES[p.themeKey].verb}.`;
   document.getElementById("bondText").textContent = `Your choice of “${state.answers[11].text}” helped shape your bond. Together, you can explore new places and face challenges.`;
   document.getElementById("talentText").textContent = `${p.name} ${THEMES[p.themeKey].verb}.`;
@@ -439,9 +431,10 @@ function renderResult(p) {
     ["Face", p.appearance.face], ["Colors", p.appearance.palette], ["Habitat", p.appearance.habitat], ["Movement", p.appearance.movement], ["Expression", p.appearance.expression], ["Scale", p.appearance.scale], ["Avoid", p.appearance.avoid]
   ].map(([a,b]) => `<div><b>${a}:</b> ${b}</div>`).join("");
   const copyBtn = document.getElementById("copyDescriptionBtn");
-  copyBtn.dataset.copyText = `Create a polished, rare-looking fan-made Pokémon Club collector card for a child. Portrait 5:7 ratio, intended print size 2.5 x 3.5 inches. Use a dynamic original illustration, gold foil accents and readable text. ${p.appearance.description} Avoid ${p.appearance.avoid}. Make the face, silhouette and materials distinct; do not default to a cute pet. Keep it exciting and age-appropriate, not frightening. Preserve all these card details exactly, without adding attacks or changing stats:\nBASIC | ${p.name} | HP ${p.hp} | ${p.primaryType} | ${p.category} | ${p.size}\nAbility: ${p.abilityName}: ${p.abilityText}\n${p.moves.map(m=>`${m.name}: ${m.damage} damage; ${m.cost} ${p.primaryType} energy. ${m.text}`).join("\n")}\nWeakness: ${type.weak}; Resistance: ${type.resist}; Retreat: ${p.battle === "speed" ? 1 : p.battle === "defense" ? 3 : 2}\nFlavor text: ${p.dex}\nTrainer: ${state.trainer} | #${String((p.seed%899)+1).padStart(3,"0")} | Rare collector edition. No extra slogans or official logos.`;
+  copyBtn.dataset.copyText = `Create a premium, holographic fantasy creature collector card for a student participating in an elementary school Pokémon Club. This is an unofficial personalized keepsake featuring an entirely original creature. Use an original card layout. Portrait 5:7 ratio, intended print size 2.5 x 3.5 inches. Use a dynamic original illustration, ${p.finish} accents and readable text. ${p.ex?"Use exclusive full-art composition with a silver prismatic holographic border, celestial star-like rainbow reflections and the signature power in action. No gold border.":"Use a rich metallic gold border with holographic rainbow reflections, keeping the gold dominant. No silver or celestial border."} ${p.appearance.description} Avoid ${p.appearance.avoid}. Make the face, silhouette and materials distinct; do not default to a cute pet. Keep it exciting and age-appropriate, not frightening. Preserve all these card details exactly, without adding attacks or changing stats:\nBASIC | ${p.name} | HP ${p.hp} | ${p.primaryType} | ${p.category} | ${p.size}\nAbility: ${p.abilityName}: ${p.abilityText}\n${p.moves.map(m=>`${m.name}: ${m.damage} damage; ${m.cost} ${p.primaryType} energy. ${m.text}`).join("\n")}\nWeakness: ${type.weak}; Resistance: ${type.resist}; Retreat: ${p.battle === "speed" ? 1 : p.battle === "defense" ? 3 : 2}\n${p.ex?"Pokémon ex rule: When this Pokémon is Knocked Out, your opponent takes 2 Prize cards.\n":""}Flavor text: ${p.dex}\nTrainer: ${state.trainer} | #${String((p.seed%899)+1).padStart(3,"0")} | ${p.ex?"Special ex collector edition":"Rare collector edition"}. No extra slogans or official logos.`;
   const card = document.getElementById("card");
   card.style.setProperty("--type", type.color);
+  card.className="pokemon-card "+(p.ex?"foil-ex":"");
   const moves = document.getElementById("movesBox");
   moves.innerHTML = p.moves.map(m => `<div class="move"><div class="energy">${'<i></i>'.repeat(m.cost)}</div><div><strong>${m.name}</strong><p>${m.text}</p></div><div class="damage">${m.damage}</div></div>`).join("");
   document.getElementById("creatureArt").innerHTML = `<text x="300" y="145" text-anchor="middle" font-size="28" font-weight="bold" fill="#172033">${p.name}</text><text x="300" y="185" text-anchor="middle" font-size="19" fill="#172033">Original artwork to come</text><text x="300" y="220" text-anchor="middle" font-size="16" fill="#172033">Copy the card creation prompt</text>`;
@@ -476,7 +469,7 @@ function themeFeature(p, x, y, color, accent) {
 
 function drawCreature(p, color) {
   const svg = document.getElementById("creatureArt");
-  const d="#172033", a = p.primaryType === "Electric" ? "#fff3a3" : p.primaryType === "Fire" ? "#ffd36b" : "#edf7ff";
+  const d="#172033", a = p.primaryType === "Lightning" ? "#fff3a3" : p.primaryType === "Fire" ? "#ffd36b" : "#edf7ff";
   let body="", fx=150, fy=120;
   switch (p.architecture) {
     case "sleekQuadruped":
@@ -537,6 +530,9 @@ function restartAll() {
 document.getElementById("startBtn").addEventListener("click", startQuiz);
 UI.trainerName.addEventListener("keydown", e => { if (e.key === "Enter") startQuiz(); });
 document.getElementById("restartBtn").addEventListener("click", restartAll);
-document.getElementById("againBtn").addEventListener("click", () => { restartAll(); });
+document.getElementById("againBtn").addEventListener("click", restartAll);
 document.getElementById("printBtn").addEventListener("click", () => window.print());
 document.getElementById("copyDescriptionBtn").addEventListener("click", copyAppearance);
+
+function variedAbility(p){const boost=p.ex?20:10;const pool=[`Once during your turn, you may heal ${boost} damage from one of your Pokémon.`,`Once during your turn, you may draw a card.`,`Once during your turn, you may put a basic Energy card from your discard pile into your hand.`,`This Pokémon's Retreat Cost is ${p.ex?2:1} Energy less.`,`This Pokémon cannot be Confused.`,`Once during your turn, you may switch this Pokémon with one of your Benched Pokémon.`,`This Pokémon takes ${boost} less damage from attacks (after applying Weakness and Resistance).`,`If this Pokémon has any damage counters on it, its attacks do ${boost} more damage.`];return pool[hashString(p.seed+':ability')%pool.length];}
+function storyText(p){const n=p.name;const stories={lantern:`Lost Trainers follow ${n}'s warm light to safety.`,paint:`At dusk, ${n} paints glowing trails that linger long after it passes.`,tool:`Broken objects left near ${n} are often repaired by morning.`,shell:`Travelers listen for ${n}'s echo to find their way home.`,forge:`On cold nights, companions gather near ${n} for warmth.`,compass:`Even in thick fog, ${n} never loses its way.`,bell:`The gentle chimes of ${n} can calm a restless crowd.`,crystal:`Sunlight scatters into unusual patterns whenever ${n} moves.`,telescope:`${n} notices distant changes long before its companions do.`,music:`Wild creatures gather when ${n} begins its evening song.`,stars:`At night, ${n} traces patterns that resemble distant constellations.`,flower:`Tiny blossoms appear along the paths where ${n} rests.`,machine:`${n} delights in finding new uses for forgotten objects.`};return stories[p.themeKey];}
