@@ -23,7 +23,7 @@ const QUESTIONS = [
   },
   {
     category: "Companion",
-    text: "Which kind of movement feels most like you?",
+    text: "How would you like to move?",
     answers: [
       { icon:"🐾", text:"Quick steps and sharp turns", tags:{ body:"quadruped", movement:"dash", silhouette:"ears" } },
       { icon:"🪽", text:"Gliding above everything", tags:{ body:"winged", movement:"glide", silhouette:"wings" } },
@@ -63,7 +63,7 @@ const QUESTIONS = [
   },
   {
     category: "Style",
-    text: "Choose a material for a mysterious badge.",
+    text: "What would you make a magic badge from?",
     answers: [
       { icon:"💎", text:"Clear crystal", tags:{ texture:"crystal", type:"Rock", feature:"prism" } },
       { icon:"🌿", text:"Living vines", tags:{ texture:"vine", type:"Grass", feature:"sprout" } },
@@ -73,7 +73,7 @@ const QUESTIONS = [
   },
   {
     category: "Teamwork",
-    text: "What role would you choose on an adventure?",
+    text: "How would you help on an adventure?",
     answers: [
       { icon:"🔦", text:"Guide", tags:{ mood:"reliable", theme:"lantern", battle:"support" } },
       { icon:"🔭", text:"Lookout", tags:{ mood:"watchful", theme:"telescope", battle:"control" } },
@@ -115,10 +115,10 @@ const QUESTIONS = [
     category: "Bond",
     text: "What makes a great partner?",
     answers: [
-      { icon:"❤️", text:"Loyalty", tags:{ mood:"loyal", feature:"heart" } },
+      { icon:"❤️", text:"Staying true to friends", tags:{ mood:"loyal", feature:"heart" } },
       { icon:"😄", text:"A sense of humor", tags:{ mood:"playful", feature:"grin" } },
       { icon:"🌟", text:"Confidence", tags:{ mood:"proud", feature:"crest" } },
-      { icon:"🕊️", text:"Calmness", tags:{ mood:"calm", feature:"feather" } }
+      { icon:"🕊️", text:"Staying calm", tags:{ mood:"calm", feature:"feather" } }
     ]
   }
 ];
@@ -242,7 +242,7 @@ function renderQuestion() {
   q.answers.forEach(answer => {
     const btn = document.createElement("button");
     btn.className = "answer-btn";
-    btn.innerHTML = `<span class="answer-icon">${answer.icon}</span><span>${answer.text}</span>`;
+    btn.innerHTML = `<span>${answer.text}</span>`;
     btn.addEventListener("click", () => selectAnswer(answer));
     UI.answerGrid.appendChild(btn);
   });
@@ -369,7 +369,7 @@ function generatePokemon() {
   const moves = makeMoves(primaryType, battle, themeKey, seed);
   const dex = `${name} is a ${mood} Pokémon with ${theme.feature}. It ${theme.verb}, and it forms especially strong bonds with Trainers who value ${mood === "playful" ? "laughter" : mood}.`;
   const pokemon = { name, primaryType, body:bodyInfluence, architecture, themeKey, mood, battle, texture, feature, hp, rarity, category, size, abilityName, abilityText, moves, dex, seed };
-  pokemon.appearance = makeAppearance(pokemon);
+  pokemon.appearance = speciesDesign(pokemon);
   return pokemon;
 }
 
@@ -416,7 +416,9 @@ function makeMoves(type, battle, themeKey, seed) {
 function renderResult(p) {
   const type = TYPE_DATA[p.primaryType];
   document.getElementById("pokemonName").textContent = p.name;
-  document.getElementById("resultSummary").textContent = `${p.name} is an original ${p.primaryType}-type partner with a ${BODY_ARCHETYPES[p.architecture].label}. Its ${p.themeKey} inspiration and ${p.mood} personality shape the rest of the design.`;
+  document.getElementById("resultSummary").textContent = `${p.name} is your ${p.primaryType}-type partner! It is ${p.mood} and ${THEMES[p.themeKey].verb}.`;
+  document.getElementById("bondText").textContent = `Your choice of “${state.answers[11].text}” helped shape your bond. Together, you can explore new places and face challenges.`;
+  document.getElementById("talentText").textContent = `${p.name} ${THEMES[p.themeKey].verb}.`;
   document.getElementById("cardName").textContent = p.name;
   document.getElementById("hpValue").textContent = p.hp;
   document.getElementById("typeIcon").textContent = type.icon;
@@ -434,15 +436,15 @@ function renderResult(p) {
   document.getElementById("appearanceDescription").textContent = p.appearance.description;
   document.getElementById("appearanceDetails").innerHTML = [
     ["Body shape", p.appearance.body], ["Surface", p.appearance.surface], ["Signature feature", p.appearance.signature],
-    ["Movement", p.appearance.movement], ["Expression", p.appearance.expression], ["Scale", p.appearance.scale], ["Avoid", p.appearance.avoid]
+    ["Face", p.appearance.face], ["Colors", p.appearance.palette], ["Habitat", p.appearance.habitat], ["Movement", p.appearance.movement], ["Expression", p.appearance.expression], ["Scale", p.appearance.scale], ["Avoid", p.appearance.avoid]
   ].map(([a,b]) => `<div><b>${a}:</b> ${b}</div>`).join("");
   const copyBtn = document.getElementById("copyDescriptionBtn");
-  copyBtn.dataset.copyText = `Create polished original Pokémon artwork for the attached card. Keep the card's name, type, attacks, ability, and personality. APPEARANCE DESCRIPTION: ${p.appearance.description} BODY SHAPE: ${p.appearance.body}. SURFACE: ${p.appearance.surface}. SIGNATURE FEATURE: ${p.appearance.signature}. MOVEMENT: ${p.appearance.movement}. EXPRESSION: ${p.appearance.expression}. SCALE: ${p.appearance.scale}. IMPORTANT - AVOID: ${p.appearance.avoid}. Make the creature silhouette distinctive and do not default to a cute round mouse-like four-legged creature.`;
+  copyBtn.dataset.copyText = `Create a polished, rare-looking fan-made Pokémon Club collector card for a child. Portrait 5:7 ratio, intended print size 2.5 x 3.5 inches. Use a dynamic original illustration, gold foil accents and readable text. ${p.appearance.description} Avoid ${p.appearance.avoid}. Make the face, silhouette and materials distinct; do not default to a cute pet. Keep it exciting and age-appropriate, not frightening. Preserve all these card details exactly, without adding attacks or changing stats:\nBASIC | ${p.name} | HP ${p.hp} | ${p.primaryType} | ${p.category} | ${p.size}\nAbility: ${p.abilityName}: ${p.abilityText}\n${p.moves.map(m=>`${m.name}: ${m.damage} damage; ${m.cost} ${p.primaryType} energy. ${m.text}`).join("\n")}\nWeakness: ${type.weak}; Resistance: ${type.resist}; Retreat: ${p.battle === "speed" ? 1 : p.battle === "defense" ? 3 : 2}\nFlavor text: ${p.dex}\nTrainer: ${state.trainer} | #${String((p.seed%899)+1).padStart(3,"0")} | Rare collector edition. No extra slogans or official logos.`;
   const card = document.getElementById("card");
   card.style.setProperty("--type", type.color);
   const moves = document.getElementById("movesBox");
   moves.innerHTML = p.moves.map(m => `<div class="move"><div class="energy">${'<i></i>'.repeat(m.cost)}</div><div><strong>${m.name}</strong><p>${m.text}</p></div><div class="damage">${m.damage}</div></div>`).join("");
-  drawCreature(p, type.color);
+  document.getElementById("creatureArt").innerHTML = `<text x="300" y="145" text-anchor="middle" font-size="28" font-weight="bold" fill="#172033">${p.name}</text><text x="300" y="185" text-anchor="middle" font-size="19" fill="#172033">Original artwork to come</text><text x="300" y="220" text-anchor="middle" font-size="16" fill="#172033">Copy the card creation prompt</text>`;
 }
 
 function face(x, y, style = "normal") {
@@ -535,6 +537,6 @@ function restartAll() {
 document.getElementById("startBtn").addEventListener("click", startQuiz);
 UI.trainerName.addEventListener("keydown", e => { if (e.key === "Enter") startQuiz(); });
 document.getElementById("restartBtn").addEventListener("click", restartAll);
-document.getElementById("againBtn").addEventListener("click", () => { resetScores(); showScreen(UI.quiz); renderQuestion(); });
+document.getElementById("againBtn").addEventListener("click", () => { restartAll(); });
 document.getElementById("printBtn").addEventListener("click", () => window.print());
 document.getElementById("copyDescriptionBtn").addEventListener("click", copyAppearance);

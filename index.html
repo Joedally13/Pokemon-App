@@ -54,10 +54,10 @@
         <div class="reveal-copy">
           <p class="eyebrow">YOUR PARTNER HAS ARRIVED</p>
           <h2 id="resultHeading">Meet <span id="pokemonName"></span></h2>
-          <p id="resultSummary"></p>
+          <p id="resultSummary"></p><div class="bond-panel"><h3>Why it chose you</h3><p id="bondText"></p><h3>Special talent</h3><p id="talentText"></p></div>
           <div class="result-actions">
             <button id="printBtn" class="primary-btn">Print Card</button>
-            <button id="copyDescriptionBtn" class="secondary-btn">Copy Appearance Description</button>
+            <button id="copyDescriptionBtn" class="secondary-btn">Copy Card Creation Prompt</button>
             <button id="againBtn" class="secondary-btn">Try Another</button>
           </div>
           <section class="appearance-panel" aria-labelledby="appearanceHeading">
@@ -65,7 +65,7 @@
             <h3 id="appearanceHeading">Pokémon Appearance Description</h3>
             <p id="appearanceDescription"></p>
             <div id="appearanceDetails" class="appearance-details"></div>
-            <p class="appearance-tip">Bring this description with your card screenshot when you want ChatGPT to create the polished rare-card artwork.</p>
+            <p class="appearance-tip">Paste the copied prompt into ChatGPT to create the finished artwork. No screenshot needed.</p>
           </section>
         </div>
 
@@ -116,6 +116,7 @@
     </section>
   </main>
 
+  <script src="dna.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
